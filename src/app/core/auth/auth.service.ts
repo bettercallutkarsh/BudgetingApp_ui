@@ -165,7 +165,13 @@ export class AuthService {
   }
 }
 
-const PUBLIC_PATHS = new Set(['/', '/login', '/register', '/design-preview']);
+const PUBLIC_PATHS = new Set([
+  '/',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/design-preview',
+]);
 
 export function isPublicPath(url: string): boolean {
   const path = normalizePath(url);
