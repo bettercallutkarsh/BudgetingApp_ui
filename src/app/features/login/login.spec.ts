@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideTablerIcons, IconEye, IconEyeOff } from '@tabler/icons-angular';
@@ -18,6 +18,7 @@ describe('LoginPageComponent', () => {
         provideRouter([
           { path: 'home', component: LoginPageComponent },
           { path: 'login', component: LoginPageComponent },
+          { path: 'forgot-password', component: LoginPageComponent },
         ]),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
@@ -208,6 +209,18 @@ describe('LoginPageComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Your session expired');
+  });
+
+  it('navigates to the forgot password page', async () => {
+    const fixture = createFixture();
+    const router = TestBed.inject(Router);
+    const forgotButton = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    ).find((button) => (button as HTMLButtonElement).textContent?.includes('Forgot password?'));
+
+    (forgotButton as HTMLButtonElement).click();
+    await settle();
+    expect(router.url).toBe('/forgot-password');
   });
 
   it('toggles password visibility', async () => {

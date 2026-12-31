@@ -27,10 +27,11 @@ describe('Auth guards and helpers', () => {
   });
 
   describe('isPublicPath', () => {
-    it('returns true for root, login, register, and design-preview', () => {
+    it('returns true for root, login, register, forgot-password, and design-preview', () => {
       expect(isPublicPath('/')).toBe(true);
       expect(isPublicPath('/login')).toBe(true);
       expect(isPublicPath('/register')).toBe(true);
+      expect(isPublicPath('/forgot-password')).toBe(true);
       expect(isPublicPath('/design-preview')).toBe(true);
     });
 

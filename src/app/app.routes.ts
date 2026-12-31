@@ -22,6 +22,14 @@ const publicRoutes: Routes = [
   { path: '', component: WelcomePageComponent, canActivate: [guestGuard] },
   { path: 'login', component: LoginPageComponent, canActivate: [guestGuard] },
   { path: 'register', component: RegisterPageComponent, canActivate: [guestGuard] },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/forgot-password/forgot-password').then(
+        (m) => m.ForgotPasswordPageComponent,
+      ),
+    canActivate: [guestGuard],
+  },
 ];
 
 /**
